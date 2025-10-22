@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Button from "../components/Button";
+import Navigation from "../components/Navigation";
+import { ThemeProvider } from "../lib/theme-context";
+import { LocaleProvider } from "../lib/locale-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,8 +31,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Button />
-        {children}
+        <ThemeProvider>
+          <LocaleProvider>
+            <Navigation />
+            <Button />
+            {children}
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
