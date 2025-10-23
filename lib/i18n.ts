@@ -1,4 +1,4 @@
-export const locales = ['en', 'id'] as const;
+export const locales = ['en', 'ms'] as const;
 export type Locale = typeof locales[number];
 
 export const translations = {
@@ -22,7 +22,7 @@ export const translations = {
       close: 'Close',
     },
   },
-  id: {
+  ms: {
     login: {
       title: 'Selamat Datang Kembali',
       subtitle: 'Masuk ke akun Anda',

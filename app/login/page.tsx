@@ -1,33 +1,18 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
-import { useTheme } from '../../lib/theme-context';
 import { useLocale } from '../../lib/locale-context';
+import { LoginForm } from '@/components/forms';
+import SimpleSettingsDropdown from '@/components/common/SimpleSettingsDropdown';
+
+// Force dynamic rendering to avoid SSR issues with theme provider
+export const dynamic = 'force-dynamic';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const { setTheme, resolvedTheme } = useTheme();
-  const { locale, setLocale, t } = useLocale();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    // Simulate login API call
-    setTimeout(() => {
-      setIsLoading(false);
-      // Handle login logic here
-      console.log('Login attempt:', { email, password, rememberMe });
-    }, 1000);
-  };
+  const { t } = useLocale();
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen relative flex items-center justify-center transition-colors duration-300">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -37,126 +22,85 @@ export default function LoginPage() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-black/30 dark:bg-black/50"></div>
+        {/* Enhanced gradient overlay with better dark mode support */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/50 via-purple-900/40 to-orange-900/50 dark:from-blue-950/70 dark:via-purple-950/60 dark:to-orange-950/70"></div>
+
+        {/* Additional overlay for better contrast */}
+        <div className="absolute inset-0 bg-black/20 dark:bg-black/40"></div>
       </div>
 
-      {/* Theme and Language Toggles */}
-      <div className="absolute top-4 right-4 z-20 flex gap-2">
-        {/* Language Toggle */}
-        <button
-          onClick={() => setLocale(locale === 'en' ? 'id' : 'en')}
-          className="px-3 py-2 rounded-lg bg-white/10 dark:bg-white/20 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-colors"
-        >
-          {locale === 'en' ? 'ID' : 'EN'}
-        </button>
-
-        {/* Theme Toggle */}
-        <button
-          onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
-          className="px-3 py-2 rounded-lg bg-white/10 dark:bg-white/20 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-colors"
-        >
-          {resolvedTheme === 'light' ? '🌙' : '☀️'}
-        </button>
+      {/* Settings Dropdown */}
+      <div className="absolute top-6 right-6 z-20">
+        <SimpleSettingsDropdown />
       </div>
 
-      {/* Login Form */}
+      {/* Enhanced floating decorative elements */}
+      <div className="absolute inset-0 z-5 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-400/15 rounded-full blur-xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-20 w-40 h-40 bg-purple-400/15 rounded-full blur-xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-10 w-24 h-24 bg-orange-400/15 rounded-full blur-xl animate-pulse delay-500"></div>
+        <div className="absolute top-32 right-32 w-20 h-20 bg-pink-400/10 rounded-full blur-xl animate-pulse delay-700"></div>
+        <div className="absolute bottom-32 left-32 w-36 h-36 bg-cyan-400/10 rounded-full blur-xl animate-pulse delay-300"></div>
+      </div>
+
+      {/* Floating particles effect */}
+      <div className="absolute inset-0 z-5 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white/30 rounded-full animate-ping delay-1000"></div>
+        <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-white/40 rounded-full animate-ping delay-2000"></div>
+        <div className="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-white/20 rounded-full animate-ping delay-500"></div>
+      </div>
+
+      {/* Centered Login Form Container */}
       <div className="relative z-10 w-full max-w-md mx-4">
-        <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-white/20 dark:border-gray-700/20">
-          {/* Logo */}
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 bg-blue-600 rounded-full flex items-center justify-center">
-              <Image
-                src="/images/logos/doggo-logo.png"
-                alt="Logo"
-                width={40}
-                height={40}
-                className="rounded-full"
-              />
+        <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/30 dark:border-gray-700/30 overflow-hidden transform transition-all duration-500 hover:scale-[1.02] hover:shadow-3xl">
+          {/* Logo and Header Section */}
+          <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-orange-500 p-8 text-center relative overflow-hidden">
+            {/* Animated background pattern */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-tl from-white/5 to-transparent animate-pulse"></div>
+
+            {/* Enhanced Logo */}
+            <div className="relative z-10 mb-6">
+              <div className="w-24 h-24 mx-auto mb-4 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg border border-white/30 transform transition-transform duration-300 hover:scale-110">
+                <Image
+                  src="/images/logos/doggo-logo.png"
+                  alt="Doggo Logo"
+                  width={56}
+                  height={56}
+                  className="rounded-full"
+                />
+              </div>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+
+            {/* Enhanced Welcome Text */}
+            <h1 className="text-3xl font-bold text-white mb-3 drop-shadow-lg">
               {t.login.title}
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-white/80 text-sm leading-relaxed">
               {t.login.subtitle}
             </p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                {t.login.email}
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.login.emailPlaceholder}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                required
-              />
+          {/* Form Section with enhanced styling */}
+          <div className="p-8 relative">
+            {/* Subtle background pattern */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 to-purple-50/30 dark:from-blue-950/20 dark:to-purple-950/20 rounded-b-3xl"></div>
+            <div className="relative z-10">
+              <LoginForm />
             </div>
+          </div>
 
-            {/* Password Field */}
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                {t.login.password}
-              </label>
-              <input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={t.login.passwordPlaceholder}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                required
-              />
-            </div>
-
-            {/* Remember Me */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <input
-                  id="remember-me"
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
-                />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
-                  {t.login.rememberMe}
-                </label>
-              </div>
-              <button
-                type="button"
-                className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors"
-              >
-                {t.login.forgotPassword}
-              </button>
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-            >
-              {isLoading ? t.common.loading : t.login.signIn}
-            </button>
-          </form>
-
-          {/* Sign Up Link */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              {t.login.noAccount}{' '}
-              <button className="text-blue-600 dark:text-blue-400 hover:text-blue-500 font-medium transition-colors">
-                {t.login.signUp}
-              </button>
-            </p>
+          {/* Enhanced bottom decoration */}
+          <div className="h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-orange-500 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent animate-pulse"></div>
           </div>
         </div>
+
+        {/* Additional decorative elements around the form */}
+        <div className="absolute -top-4 -left-4 w-8 h-8 bg-blue-400/20 rounded-full blur-sm"></div>
+        <div className="absolute -bottom-4 -right-4 w-6 h-6 bg-orange-400/20 rounded-full blur-sm"></div>
+        <div className="absolute top-1/2 -left-6 w-4 h-4 bg-purple-400/20 rounded-full blur-sm"></div>
+        <div className="absolute top-1/4 -right-6 w-5 h-5 bg-pink-400/20 rounded-full blur-sm"></div>
       </div>
     </div>
   );

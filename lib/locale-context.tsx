@@ -21,8 +21,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } else {
       // Detect browser language
       const browserLang = navigator.language.split('-')[0];
-      if (browserLang === 'id') {
-        setLocale('id');
+      if (browserLang === 'ms') {
+        setLocale('ms');
       }
     }
   }, []);

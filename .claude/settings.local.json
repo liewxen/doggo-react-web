@@ -2,7 +2,18 @@
   "permissions": {
     "allow": [
       "Bash(npm run dev:*)",
-      "Bash(npm run lint)"
+      "Bash(npm run lint)",
+      "Bash(tasklist)",
+      "Bash(findstr:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm install:*)",
+      "Bash(npx:*)",
+      "Bash(dir \"C:\\Users\\User\\source\\repos\\doggo-react-web\\app\\dashboard\\building\\[id]\")",
+      "Bash(dir:*)",
+      "Bash(tree:*)",
+      "Bash(move app-sidebar.tsx layout )",
+      "Bash(move FloatingThemeToggle.tsx layout )",
+      "Bash(move Navigation.tsx layout)"
     ],
     "deny": [],
     "ask": []
