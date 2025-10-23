@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useTheme } from 'next-themes';
 import {
   Card,
   CardContent,
@@ -51,6 +52,7 @@ export default function LeafletMap({
 }: LeafletMapProps) {
   const [isClient, setIsClient] = useState(false);
   const [L, setL] = useState<typeof import('leaflet') | null>(null);
+  const { theme, resolvedTheme } = useTheme();
 
   useEffect(() => {
     setIsClient(true);
@@ -134,7 +136,10 @@ export default function LeafletMap({
           >
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              url={resolvedTheme === 'dark' 
+                ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              }
             />
             {L && locations.map((location) => {
               const customIcon = createCustomIcon(location.status);
@@ -188,34 +193,3 @@ export default function LeafletMap({
     </Card>
   );
 }
-
-// CSS for leaflet in dark mode
-export const leafletStyles = `
-  .leaflet-container {
-    background: hsl(var(--muted));
-  }
-  .leaflet-control-attribution {
-    background: hsl(var(--card)) !important;
-    color: hsl(var(--muted-foreground)) !important;
-  }
-  .leaflet-control-zoom a {
-    background: hsl(var(--card)) !important;
-    color: hsl(var(--foreground)) !important;
-    border: 1px solid hsl(var(--border)) !important;
-  }
-  .leaflet-control-zoom a:hover {
-    background: hsl(var(--muted)) !important;
-  }
-  .leaflet-popup-content-wrapper {
-    background: hsl(var(--card)) !important;
-    color: hsl(var(--foreground)) !important;
-    border: 1px solid hsl(var(--border)) !important;
-  }
-  .leaflet-popup-tip {
-    background: hsl(var(--card)) !important;
-    border: 1px solid hsl(var(--border)) !important;
-  }
-  .custom-marker {
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
-  }
-`;
